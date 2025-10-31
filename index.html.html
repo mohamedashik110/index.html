@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student List Manager</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 40px;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #f2f2f2;
+      margin: 5px;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .removeBtn {
+      background: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎓 Student List Manager</h2>
+  <input type="text" id="studentName" placeholder="Enter student name">
+  <button id="addBtn">Add Student</button>
+  <ul id="studentList"></ul>
+  <script>
+    //  Select elements by ID
+    const nameInput = document.getElementById("studentName");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("studentList");
+
+    // Add button click event
+    addBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim();
+
+      if (name === "") { alert("Please enter a student name!"); return; }
+
+      // Create new list item
+      const li = document.createElement("li");
+      li.innerText = name;
+
+      //  Create remove button
+      const removeBtn = document.createElement("button");
+      removeBtn.innerText = "Remove";
+      removeBtn.className = "removeBtn";
+
+      //  Add remove button inside li
+      li.appendChild(removeBtn);
+
+      // Add li to list
+      list.appendChild(li);
+
+      // Clear input
+      nameInput.value = "";
+
+      // Add remove functionality
+      removeBtn.addEventListener("click", () => {
+        li.remove();
+      });
+    });
+    console.log("By Class:", document.getElementsByClassName("removeBtn"));
+    console.log("By Tag:", document.getElementsByTagName("li"));
+    console.log("By Query Selector:", document.querySelector(".removeBtn"));
+    console.log("By Query Selector All:", document.querySelectorAll(".removeBtn"));
+  </script>
+</body>
+</html>
